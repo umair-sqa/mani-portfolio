@@ -1,10 +1,25 @@
-import React,{useState} from 'react';
+import React,{useEffect,useState} from 'react';
 import{createRoot}from'react-dom/client';
 import{ArrowDown,ArrowUpRight,Check,Code2,GraduationCap,BriefcaseBusiness,Layers3,Activity,MonitorSmartphone,Mail,Menu,MousePointer2,ShieldCheck,Terminal,Workflow,X,Linkedin}from'lucide-react';
 import'./styles.css';
 import { skills, projects } from './content';
 function App(){
 const[menu,setMenu]=useState(false),[filter,setFilter]=useState('All'),[expanded,setExpanded]=useState(null),[copied,setCopied]=useState(false);
+useEffect(()=>{
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion) return;
+  const targets=document.querySelectorAll('.intro-grid,.stats,.section-head,.project,.expertise-grid,.journey-head,.timeline article,.contact-main');
+  if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('is-visible'));return;}
+  targets.forEach((el,index)=>{el.classList.add('reveal');el.style.setProperty('--reveal-delay',`${(index%5)*75}ms`);});
+  document.documentElement.classList.add('motion-ready');
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -36px 0px'});
+  targets.forEach(el=>observer.observe(el));
+  return ()=>{observer.disconnect();document.documentElement.classList.remove('motion-ready');};
+},[]);
 const filters=['All','Automation','API & quality','Delivery','Cloud & data','Languages'];
 const shown=filter==='All'?skills:skills.filter(s=>s[1]===filter);
 async function copyEmail(){try{await navigator.clipboard.writeText('Ar48mani@gmail.com');setCopied(true);window.setTimeout(()=>setCopied(false),1800)}catch{location.href='mailto:Ar48mani@gmail.com'}}
