@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mani-portfolio-umair-sqas-projects.vercel.app/sitemap.xml
