@@ -42,6 +42,7 @@ Keep project facts, personal contributions, credentials, dates, and outcomes evi
 - Responsive one-page profile, experience, education, projects, skills, and contact sections.
 - Expandable project contributions and functional skill filters.
 - Keyboard-operable navigation and disclosures, visible focus indicators, and reduced-motion support.
+- Subtle orbital illustration motion, gentle floating UI accents, and one-time scroll-triggered section reveals. Motion uses CSS transforms/opacity, respects `prefers-reduced-motion`, and does not add an animation dependency.
 - Email `mailto:` contact action and a copy-email control. No form submission is simulated or represented as email delivery.
 - Canonical, Open Graph, Twitter summary, robots, sitemap, and SVG favicon metadata/assets.
 
